@@ -1,0 +1,18 @@
+services:
+  browserless:
+    image: browserless/chrome:arm64
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    shm_size: '1gb'
+    environment:
+      # Maximum concurrent sessions
+      MAX_CONCURRENT_SESSIONS: 10
+      # Connection timeout in milliseconds
+      CONNECTION_TIMEOUT: 60000
+      # Maximum queue length
+      MAX_QUEUE_LENGTH: 10
+      # Enable debugger for Playwright
+      ENABLE_DEBUGGER: 'true'
+      # Token for authentication (optional, set to empty for no auth)
+      TOKEN: 'changeme'

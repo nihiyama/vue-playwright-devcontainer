@@ -1,0 +1,25 @@
+{
+	"servers": {
+		"playwright": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@playwright/mcp@latest",
+				"--cdp-endpoint",
+				"ws://localhost:3000?token=changeme"
+			]
+		},
+		"chrome-devtools": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"chrome-devtools-mcp@latest",
+				"--ws-endpoint",
+				"ws://localhost:3000?token=changeme"
+			]
+		}
+	},
+	"inputs": []
+}
